@@ -35,6 +35,17 @@ def lcs_three(a, b, c):
     return "".join(reversed(result))
 
 
+def longest_cubic_subsequence(s):
+    n = len(s)
+    best = ""
+    for i in range(1, n - 1):
+        for j in range(i + 1, n):
+            x = lcs_three(s[:i], s[i:j], s[j:])
+            if len(x) > len(best):
+                best = x
+    return best * 3
+
+
 def run_tests():
     cases = [
         ("abc", "ac", "adc", 2),
@@ -53,5 +64,33 @@ def run_tests():
     print("All 5 tests passed.")
 
 
+def run_comparison_tests():
+    from baseline import longest_cubic_subsequence as baseline
+    from baseline import is_subsequence
+    from itertools import product
+
+    cases = ["", "abc", "aa", "aaa", "ababab", "aaaaaaa", "atcgtatgcatgca"]
+    def check(s):
+        expected = baseline(s)
+        result = longest_cubic_subsequence(s)
+        assert len(result) == len(expected), (s, expected, result)
+        assert len(result) % 3 == 0
+        assert result == result[:len(result)//3] * 3
+        assert is_subsequence(result, s)
+        return expected, result
+
+    for s in cases:
+        expected, result = check(s)
+        print(f"{s!r}: baseline={expected!r}, faster={result!r}")
+
+    count = 0
+    for n in range(9):
+        for chars in product("ab", repeat=n):
+            check("".join(chars))
+            count += 1
+    print(f"All {len(cases)} example tests and {count} exhaustive comparison tests passed.")
+
+
 if __name__ == "__main__":
     run_tests()
+    run_comparison_tests()
