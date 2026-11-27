@@ -1,0 +1,6 @@
+algorithm,largest_passed_tested_n,first_failed_tested_n,reached_test_ceiling,mean_runtime_s,max_peak_rss_mib
+Baseline,24,30,False,1.201239739999437,21.43359375
+Standard DP,100,150,False,9.705134499999986,22.15234375
+Counter Pruned DP,100,150,False,4.712042040000961,22.171875
+Prefix Sum Pruned DP,100,150,False,4.691200379999645,22.1015625
+Sorted Pruned DP,100,150,False,3.483442300000752,22.3125
